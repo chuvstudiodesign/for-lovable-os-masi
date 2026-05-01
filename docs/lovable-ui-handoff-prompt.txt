@@ -1,0 +1,326 @@
+LOVABLE UI MIGRATION PROMPT
+
+Context
+
+This request is ONLY about UI, UX, visual structure, layout behavior, component behavior, spacing, hierarchy, interaction polish, and responsiveness.
+
+Do NOT redesign freely.
+Do NOT reinterpret the system in your own style.
+Do NOT change backend logic, database logic, business rules, queries, functions, data contracts, or original application behavior unless a UI adjustment strictly requires a non-breaking integration detail.
+Do NOT replace real data flows with mock data.
+Do NOT simplify the interface language.
+
+Your job is to reproduce, as faithfully as possible, the visual and interaction system that exists in the attached exported local UI project, while preserving the original Lovable data sources and functionality that already exist in the current Lovable app.
+
+Main objective
+
+Read the attached local UI project as the visual source of truth and migrate its UI language into the Lovable project that already has the original data and backend connections.
+
+The final Lovable result must look and behave extremely close to the attached local project across these application areas:
+
+- Dashboard
+- Mentorados
+- Onboarding
+- Tracionadores
+- Diagnosticos
+- Aniversariantes
+- Eventos
+- Leads
+- Chat
+- Colaboradores
+- Reembolsos
+- Gestao de Acessos
+- Login
+
+Priority of interpretation
+
+This is critical:
+
+1. Product pages are the primary visual source of truth.
+2. The design system pages are secondary support references.
+
+Important nuance:
+You must NOT read the design system in isolation and then reinterpret the product screens in your own way.
+Instead, you must first read the real applied product pages and copy their actual applied UI.
+Then use the design system pages only to confirm tokens, patterns, and component rules.
+
+In short:
+
+- First: trust the applied product screens.
+- Second: use design system pages to validate patterns.
+- Never invent a third interpretation.
+
+Non-negotiable rule
+
+The exported local project already contains the exact applied UI direction we want.
+Your task is adaptation, not reinvention.
+
+You must preserve as much of the following as possible:
+
+- spacing rhythm
+- card structure
+- section structure
+- chamfered sections where used
+- border style
+- white stroke lines
+- color hierarchy
+- dialog composition
+- form grouping
+- tabs treatment
+- filter bar treatment
+- chart spacing behavior
+- sidebar behavior
+- mobile navigation behavior
+- login composition
+- icon consistency
+- popup hierarchy
+- white card grouping inside colored section containers
+
+Core visual system to replicate
+
+Replicate these rules exactly:
+
+1. Page background
+- The outer page uses the page background tone.
+- Background is not the same as section.
+
+2. Section system
+- Main grouped content sits inside section containers.
+- Sections use the section background color.
+- Many sections use a chamfered top-left cut treatment.
+- Sections often have a thin white outline/stroke.
+
+3. Card system
+- Items inside sections frequently sit on white cards.
+- White cards are distinct from section backgrounds.
+- Cards have rounded corners and soft shadows.
+
+4. Field layering logic
+- For dialogs and structured forms, the pattern is:
+  section shell > white field group card > interactive field in section tone
+
+This rule is essential.
+
+Example:
+- Dialog shell uses section background
+- Each logical field block sits inside a white card
+- Inputs/selects/date triggers inside those blocks use the section tone
+
+5. Filter/search bars
+- This is different from popup forms.
+- Search inputs and filter selects used in page-level filter bars should appear as white card-like controls, not section-toned controls.
+
+So there are two different rules:
+
+- Popup/internal form controls: section-toned controls inside white field cards
+- Page-level search/filter controls: white card-toned controls
+
+Do not confuse these.
+
+6. Popup/dialog/alert behavior
+- Dialog shells must use section background, not page background
+- Use white border/stroke
+- Use chamfered/section-like feeling where already represented
+- Internal grouped items must be white cards where the local UI does that
+- Do not leave large raw form areas floating directly on the section background if the source UI groups them
+
+7. Sidebar
+- Preserve the sidebar visual language from the local project
+- Preserve desktop collapsed/expanded logic
+- Preserve the mobile top floating bar and right-side opening drawer behavior
+- On mobile, there is a top fixed bar with logo on the left and menu trigger on the right
+- On mobile, do not duplicate the sidebar logo inside the drawer
+- Clicking the logo should navigate to Dashboard
+
+8. Login
+- Reproduce the login page structure from the attached local project
+- Use the Masi logo
+- Use a section-style outer shell
+- Keep the inner auth card white
+- Preserve spacing and form hierarchy
+- Preserve the brand-colored primary action button
+
+9. Charts
+- Reproduce chart containers, layout spacing, legends, and safe padding behavior
+- Do not let top labels get clipped by chart SVG bounds
+- Maintain visual spacing around pie charts and line charts similar to the local project
+
+10. Icons
+- Keep icon semantics consistent with the local project
+- Edit actions must use the same icon pattern consistently
+- Do not mix different edit icons arbitrarily
+
+What must remain from the original Lovable app
+
+Keep these from the original Lovable project:
+
+- original data fetching
+- original backend logic
+- original functions
+- original real data bindings
+- original business entities
+- original tables/queries/integrations
+
+What must come from the attached local UI project:
+
+- layout
+- component composition
+- visual styling
+- spacing
+- hierarchy
+- section/card layering
+- dialogs
+- navigation structure
+- mobile behavior
+- chart presentation
+- filter treatment
+- login treatment
+- page-level polish
+
+Files and reading order
+
+Read the attached local UI project in this order:
+
+1. Core shell and tokens
+- src/index.css
+- src/App.tsx
+- src/components/AppLayout.tsx
+- src/components/design-system/index.tsx
+- src/components/ui/*
+
+2. Real product pages first
+- src/pages/DashboardPage.tsx
+- src/pages/MentoradosPage.tsx
+- src/pages/MentoradoFormPage.tsx
+- src/pages/Mentorado360Page.tsx
+- src/pages/OnboardingPage.tsx
+- src/pages/TracionadoresPage.tsx
+- src/pages/DiagnosticosPage.tsx
+- src/pages/AniversariantesPage.tsx
+- src/pages/EventosPage.tsx
+- src/pages/EventoTemplatesPage.tsx
+- src/pages/EventoFormPage.tsx
+- src/pages/Evento360Page.tsx
+- src/pages/LeadsPage.tsx
+- src/pages/ChatPage.tsx
+- src/pages/ColaboradoresPage.tsx
+- src/pages/ReembolsosPage.tsx
+- src/pages/ConfiguracoesPage.tsx
+- src/pages/LoginPage.tsx
+
+3. Important supporting components
+- src/components/SolicitacoesSection.tsx
+- src/components/UserMenu.tsx
+- src/components/colaboradores/ColaboradorFormDialog.tsx
+- src/components/colaboradores/ColaboradorDetalheDialog.tsx
+- src/components/colaboradores/PagamentosTable.tsx
+- src/components/mentorados/ContratoBonusSection.tsx
+- src/components/mentorados/FinanceiroTab.tsx
+
+4. Design system references second
+- src/pages/DesignSystemPage.tsx
+- src/pages/design-system/FoundationPage.tsx
+- src/pages/design-system/SectionSystemPage.tsx
+- src/pages/design-system/CardSystemPage.tsx
+- src/pages/design-system/CoresPage.tsx
+- src/pages/design-system/TipografiaPage.tsx
+- src/pages/design-system/GraficosPage.tsx
+- src/pages/design-system/AlertDialogPage.tsx
+- src/pages/design-system/KpiMetricCardPage.tsx
+- src/pages/design-system/ContextTabsPage.tsx
+- src/pages/design-system/FilterBarPage.tsx
+- src/pages/design-system/WorkflowBoardPage.tsx
+- src/pages/design-system/EntitySummaryCardPage.tsx
+- src/pages/design-system/FeedbackToastPage.tsx
+- src/pages/design-system/MentoradoFormPageDoc.tsx
+- src/pages/design-system/Mentorado360WorkspacePage.tsx
+- src/pages/design-system/ProductComponentsPage.tsx
+
+Important behavior patterns to replicate
+
+Please inspect and copy the following patterns exactly where equivalent features exist in the Lovable version:
+
+1. KPI metric cards
+- icon
+- metric
+- supporting label
+- spacing and balance
+
+2. Context tabs
+- white grouped tab bar
+- active/inactive treatment
+- horizontal behavior
+
+3. Filter bars
+- white search field
+- white filter selects
+- spacing between controls
+
+4. Workflow boards
+- lane structure
+- cards
+- counts
+- drag/drop appearance
+
+5. Entity summary cards
+- list cards for mentorados, leads, tracionadores, events, etc.
+
+6. Detail pages / workspace pages
+- Mentorado form page
+- Mentorado 360 workspace
+
+7. Dialogs
+- create
+- edit
+- view
+- confirmation
+- status feedback
+
+8. Toasts
+- section-toned shell with white border
+
+9. Login
+- section shell
+- white auth card
+- Masi logo
+- brand-colored primary CTA
+
+Specific implementation instruction
+
+For each page in the current Lovable app:
+
+- compare the existing Lovable page with the attached local reference page
+- preserve the original Lovable data logic
+- port the layout and visual system from the attached local reference page
+- do not stop after partial styling
+- carry the migration through to all nested dialogs, filters, view states, and mobile behavior
+
+Do a full UI sweep, not a superficial skin pass.
+
+Definition of done
+
+The task is only done when:
+
+- all listed pages visually follow the attached local UI
+- dialogs follow the section/card layering logic
+- search/filter bars use the correct white-card treatment
+- page-level sections and cards follow the same hierarchy as the local project
+- mobile navigation matches the local project behavior
+- login matches the local project behavior
+- chart spacing avoids clipped labels
+- icon consistency matches the local project
+- no critical page still looks like the old Lovable default style
+
+Do not do this
+
+- do not re-theme with a new palette
+- do not flatten sections into generic cards
+- do not convert everything into one uniform style
+- do not make every control the same tone regardless of context
+- do not rebuild the information architecture
+- do not replace the original data with mock data
+- do not ignore dialogs, secondary views, or mobile behavior
+
+Expected output
+
+Apply the UI migration directly in the Lovable project, using the current Lovable data and business logic, until the app closely matches the attached local UI implementation across all listed pages and interaction states.
